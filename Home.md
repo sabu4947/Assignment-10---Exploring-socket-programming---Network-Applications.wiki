@@ -117,6 +117,37 @@ while True:
 
 ![2](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/fe4641db-9cd6-4c6c-9e91-78ae4cad770b)
 
+**Run a Wireshark/ TCPdump at the SPAN/Promiscuous network switch port and**
+**identify the communication between the communicating entities (Admin, Client-1,**
+**Client-2).**
+
+![3](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/f6cf1553-ff3c-40b1-b9ed-b427f8c179f9)
+
+The above screenshot depicts that client1 (Saba) sends message to client2 (Sabarish) port
+number- 47750 message sent is “Hello”.
+
+![4](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/0d3b769b-5e25-4ae7-8242-b19f65dc6465)
+
+The above screenshot depicts that client2 (Sabarish) sends reply message to client1 (Saba) port
+number- 1234 , the message sent is “Hi”.
+
+## PART-2
+
+**Key encryption:**
+
+The Client machines (Client-1 or client 2) and Admin machines are installed in
+different VMs or same. 
+All the machines are interconnected through a network
+switch with different IP addresses.
+The admin runs a program that generates
+2048-bit RSA public and private keys for a Client that wants to communicate.
+Admin generates 2048-bit RSA public and private keys for Client-1 and Client-
+2.The private keys are distributed to client machines, and public keys are stored
+in a structure in the admin machine. 
+When Client-1 wants to send a message to
+Client-2, it encrypts the messages with the public key of Client-2. Client-2
+decrypts the message with its private key.
+
 
 
 
