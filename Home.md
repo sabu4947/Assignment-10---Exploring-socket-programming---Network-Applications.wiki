@@ -154,7 +154,7 @@ decrypts the message with its private key.
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa, padding
 from cryptography.hazmat.backends import default_backend
-# Key Generation for Admin, Client-1, and Client-2
+# # Key Generation for Admin, Client-1, and Client-2
 def generate_key_pair():
 private_key = rsa.generate_private_key(
 public_exponent=65537,
@@ -180,10 +180,10 @@ public_keys = {
 'Client-1': serialization.load_pem_public_key(client1_public_key, backend=default_backend()),
 'Client-2': serialization.load_pem_public_key(client2_public_key, backend=default_backend())
 }
-# Client-1 sending a message to Client-2
-message = "Hello , Adithya this is a secure message."
+# # Client-1 sending a message to Client-2
+message = "Hello , Sabarish this is a secure message."
 message = message.encode('utf-8')
-# Client-1 encrypts the message with Client-2's public key
+# # Client-1 encrypts the message with Client-2's public key
 ciphertext = public_keys['Client-2'].encrypt(
 message,
 padding.OAEP(
@@ -193,7 +193,6 @@ label=None
 )
 )
 ```
-
 # Client-2 decrypts the message with its private key
 decrypted_message = client2_private_key_obj.decrypt(
 ciphertext,
