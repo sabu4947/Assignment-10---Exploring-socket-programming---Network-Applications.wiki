@@ -117,10 +117,7 @@ while True:
 
 ![2](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/cd8ecc5b-de01-44fc-9e9f-5a46e54c2051)
 
-![3](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/cde8d83c-05e3-4bd4-8eea-040fee6eca78)
 
-The above screenshot depicts that client1 (sabarish) sends message to client2 (saba) port
-number- 42548 message sent is “hii”.
 
 
 
