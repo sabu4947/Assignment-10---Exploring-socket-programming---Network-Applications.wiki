@@ -192,8 +192,7 @@ algorithm=hashes.SHA256(),
 label=None
 )
 )
-```
-# Client-2 decrypts the message with its private key
+Client-2 decrypts the message with its private key
 decrypted_message = client2_private_key_obj.decrypt(
 ciphertext,
 padding.OAEP(
@@ -202,10 +201,7 @@ algorithm=hashes.SHA256(),
 label=None
 )
 )
-
-
-
-
+```
 
 
 
