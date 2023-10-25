@@ -26,6 +26,7 @@ of each function used in the server script is given below:
 
 **Server.py**
 
+```
 import time, socket, sys
 
 print("\nWelcome to Chat Room\n")
@@ -61,9 +62,12 @@ while True:
 
 conn.close()
 
+```
+
 
 **Client.py:**
 
+```
 import time, socket, sys
 
 print("\nWelcome to Chat Room\n")
@@ -102,3 +106,5 @@ while True:
     s.send(message.encode())
 
 
+
+```
