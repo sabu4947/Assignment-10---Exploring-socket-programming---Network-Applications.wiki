@@ -1,4 +1,4 @@
-**SOCKET PROGRAMMING ASSIGNMENT**
+# **SOCKET PROGRAMMING ASSIGNMENT**
 PART 1:
 Construct an asynchronous communication (chat box session) between the clients Client-1 & Client-2.
 I have used two scripts server.py to serve data by sending an invitation to the client and client.py to
