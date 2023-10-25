@@ -108,3 +108,12 @@ while True:
 
 
 ```
+
+![1](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/ff357e3d-071b-40f0-b393-688329c06d51)
+
+![2](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/cd8ecc5b-de01-44fc-9e9f-5a46e54c2051)
+
+
+**Run a Wireshark/ TCPdump at the SPAN/Promiscuous network switch port and**
+**identify the communication between the communicating entities (Admin, Client-1,**
+**Client-2).**
