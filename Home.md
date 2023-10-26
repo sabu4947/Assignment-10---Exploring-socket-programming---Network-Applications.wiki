@@ -1,5 +1,7 @@
 # **SOCKET PROGRAMMING ASSIGNMENT**
 
+**WITHOUT RSA IMPLEMENTATION –**
+
 ![image](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/10de0323-b167-4430-bdb9-c4926787b2df)
 
 **PART 1:**
@@ -145,5 +147,183 @@ The private keys are distributed to client machines, and public keys are stored 
 
 When Client-1 wants to send a message to Client-2, it encrypts the messages with the public key of Client-2. Client-2 decrypts the message with its private key.
 
-**SCREENSHOTS:**
+**SERVER.PY**
+
+```
+import socket
+import rsa
+
+# generating the public key and the private key
+
+public_key_server, private_key_server = rsa.newkeys(2048)
+
+with open("public_server.pem", "wb") as f:
+    f.write(public_key_server.save_pkcs1())
+
+with open("private_server.pem", "wb") as f:
+    f.write(private_key_server.save_pkcs1())
+
+public_key_client, private_key_client = rsa.newkeys(2048)
+
+with open("public_client.pem", "wb") as f:
+    f.write(public_key_client.save_pkcs1())
+
+with open("private_client.pem", "wb") as f:
+    f.write(private_key_client.save_pkcs1())
+
+# Create a socket
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# Define the server's IP address and port
+host = '0.0.0.0'  # 0.0.0.0 binds to all available network interfaces
+port = 12345
+
+# Bind the socket to the address and port
+server_socket.bind((host, port))
+
+# Listen for incoming connections
+server_socket.listen()
+
+print(f"Server listening on {host}:{port}")
+
+# Accept a connection from a client
+client_socket, client_address = server_socket.accept()
+print(f"Accepted connection from {client_address}")
+
+while True:
+    # Receive data from the client
+    client_data = client_socket.recv(1024)
+    with open("private_server.pem", "rb") as f:
+        private_key_server = rsa.PrivateKey.load_pkcs1(f.read())
+    plain_text = rsa.decrypt(client_data, private_key_server)
+    if not client_data:
+        break
+
+    # Print the received data from the client
+    print(f"Client: {plain_text.decode('utf-8')}")
+
+    # Send a response to the client
+    server_response = input("Server: ")
+    srv_msg = server_response
+    with open("public_client.pem", "rb") as f:
+        public_key_client = rsa.PublicKey.load_pkcs1(f.read())
+    msg_to_client = rsa.encrypt(server_response.encode('utf-8'),public_key_client)
+    client_socket.send(msg_to_client)
+    if srv_msg == 'exit':
+        server_socket.close()
+        exit()
+# Close the client and server sockets
+client_socket.close()
+server_socket.close()
+
+```
+
+**CLIENT.PY**
+
+```
+import socket
+import rsa
+# public_key_client, private_key_client = rsa.newkeys(2048)
+
+# with open("public_client.pem", "wb") as f:
+#     f.write(public_key_client.save_pkcs1())
+
+# with open("private_client.pem", "wb") as f:
+#     f.write(private_key_client.save_pkcs1())
+
+# Create a socket
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# Define the server's IP address and port
+host = '127.0.0.1'  # Change this to the server's IP address
+port = 12345
+
+# Connect to the server
+client_socket.connect((host, port))
+
+while True:
+    # Send a message to the server
+    client_message = input("Client: ")
+    msg = client_message
+   
+    with open("public_server.pem", "rb") as f:
+        public_key_server_data = f.read()
+        public_key_server = rsa.PublicKey.load_pkcs1(public_key_server_data)
+    # encypting the message with public key
+    message = rsa.encrypt(client_message.encode('utf-8'),public_key_server)
+    client_socket.send(message)
+    if msg == 'exit':
+        exit()
+
+    # Receive the response from the server
+    with open("private_client.pem", "rb") as f:
+        private_key_client_data = f.read()
+        private_key_client = rsa.PrivateKey.load_pkcs1(private_key_client_data)
+    server_response = client_socket.recv(1024)
+    plain_text = rsa.decrypt(server_response,private_key_client)
+    print(f"Server: {plain_text.decode('utf-8')}")
+
+# Close the client socket
+client_socket.close()
+
+```
+
+**SCREENSHOTS –**
+
+**CLIENT **
+
+![rsa client](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/9b028186-445d-4309-8816-3840f86b8d1c)
+
+In the server we send a message called “ hi “
+
+**SERVER**
+
+![rsa server](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/ed320dc4-ef9c-43b9-9b80-2a734d8f7ff0)
+
+Here we get the message from the client.
+
+**WIRESHARK – **
+
+![rsa pkt cpture](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/6634d7bf-9aaa-4d45-96a0-cd7e84e39a8a)
+
+![enc wireshark pkt](https://github.com/sabu4947/Assignment-10---Exploring-socket-programming---Network-Applications/assets/54542719/98ed53e9-10f1-462c-8429-c01414871da3)
+
+**SERVER**
+
+1. RSA Key Generation:
+
+The code generates RSA key pairs for the server and client, saving them to "public_server.pem," "private_server.pem," "public_client.pem," and "private_client.pem" files. These keys are used for encryption and decryption.
+
+2. Socket Initialization:
+
+It creates a socket using the **socket **module, binds it to the server's IP address (0.0.0.0 to bind to all available network interfaces) and port (**12345**), and sets it to listen for incoming connections.
+
+3. Accepting a Client Connection:
+
+The server accepts incoming client connections using **server_socket.accept()**. Once a connection is established, it displays the client's address.
+
+4. Communication Loop:
+
+Inside a loop, the server receives encrypted data from the client using **client_socket.recv(1024)** and decrypts it using the server's private key. The decrypted data is then displayed.
+
+The server prompts the user for a response, encrypts the response using the client's public key, and sends it to the client using **client_socket.send()**.
+
+**CLIENT**
+
+1. RSA Key Loading:
+
+The code is expected to load the client's private key from "private_client.pem" and the server's public key from "public_server.pem" using the **rsa** library. This is done to facilitate encryption and decryption.
+
+2. Socket Initialization:
+
+It creates a socket using the **socket** module and specifies the server's IP address (**127.0.0.1** in this case) and port (**12345**) to connect to the server.
+
+3. Communication Loop:
+
+Inside a loop, the client prompts the user for a message, encrypts the message using the server's public key, and sends it to the server using **client_socket.send().**
+
+If the client sends the "exit" command, it exits the loop and closes the client socket.
+
+The client receives encrypted responses from the server using **client_socket.recv(1024)**, decrypts them using the client's private key, and prints the decrypted messages.
+
 
