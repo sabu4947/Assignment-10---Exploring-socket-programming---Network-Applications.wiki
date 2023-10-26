@@ -135,75 +135,13 @@ number- 1234 , the message sent is “Hi”.
 
 **Key encryption:**
 
-The Client machines (Client-1 or client 2) and Admin machines are installed in
-different VMs or same. 
-All the machines are interconnected through a network
-switch with different IP addresses.
-The admin runs a program that generates
-2048-bit RSA public and private keys for a Client that wants to communicate.
-Admin generates 2048-bit RSA public and private keys for Client-1 and Client-
-2.The private keys are distributed to client machines, and public keys are stored
-in a structure in the admin machine. 
-When Client-1 wants to send a message to
-Client-2, it encrypts the messages with the public key of Client-2. Client-2
-decrypts the message with its private key.
+The Client machines (Client-1 or client 2) and Admin machines are installed in different VMs or same. 
 
-**Source code:**
+All the machines are interconnected through a network switch with different IP addresses.
 
-```
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import rsa, padding
-from cryptography.hazmat.backends import default_backend
-# # Key Generation for Admin, Client-1, and Client-2
-def generate_key_pair():
-private_key = rsa.generate_private_key(
-public_exponent=65537,
-key_size=2048,
-backend=default_backend()
-)
-public_key = private_key.public_key()
-private_pem = private_key.private_bytes(
-encoding=serialization.Encoding.PEM,
-format=serialization.PrivateFormat.TraditionalOpenSSL,
-encryption_algorithm=serialization.NoEncryption()
-)
-public_pem = public_key.public_bytes(
-encoding=serialization.Encoding.PEM,
-format=serialization.PublicFormat.SubjectPublicKeyInfo
-)
-return private_pem, public_pem, private_key, public_key
-admin_private_key, admin_public_key, _, _ = generate_key_pair()
-client1_private_key, client1_public_key, client1_private_key_obj, _ = generate_key_pair()
-client2_private_key, client2_public_key, client2_private_key_obj, _ = generate_key_pair()
-# Simulate storing public keys in Admin's structure
-public_keys = {
-'Client-1': serialization.load_pem_public_key(client1_public_key, backend=default_backend()),
-'Client-2': serialization.load_pem_public_key(client2_public_key, backend=default_backend())
-}
- # Client-1 sending a message to Client-2
-message = "Hello , Sabarish this is a secure message."
-message = message.encode('utf-8')
- # Client-1 encrypts the message with Client-2's public key
-ciphertext = public_keys['Client-2'].encrypt(
-message,
-padding.OAEP(
-mgf=padding.MGF1(algorithm=hashes.SHA256()),
-algorithm=hashes.SHA256(),
-label=None
-)
-)
-Client-2 decrypts the message with its private key
-decrypted_message = client2_private_key_obj.decrypt(
-ciphertext,
-padding.OAEP(
-mgf=padding.MGF1(algorithm=hashes.SHA256()),
-algorithm=hashes.SHA256(),
-label=None
-)
-)
-```
+The admin runs a program that generates 2048-bit RSA public and private keys for a Client that wants to communicate.Admin generates 2048-bit RSA public and private keys for Client-1 and Client-2.
 
-**Output:**
+The private keys are distributed to client machines, and public keys are stored in a structure in the admin machine. 
 
-
+When Client-1 wants to send a message to Client-2, it encrypts the messages with the public key of Client-2. Client-2 decrypts the message with its private key.
 
