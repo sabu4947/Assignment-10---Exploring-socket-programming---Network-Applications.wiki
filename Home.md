@@ -135,7 +135,7 @@ number- 1234 , the message sent is “Hi”.
 
 ## PART-2
 
-**WITHOUT RSA IMPLEMENTATION –**
+**WITH RSA IMPLEMENTATION –**
 
 **Key encryption:**
 
